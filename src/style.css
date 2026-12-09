@@ -1,0 +1,271 @@
+:root {
+  --ink: #0f3b2d;
+  --deep: #0a261d;
+  --paper: #f6ecd6;
+  --red: #b8232f;
+  --gold: #e2ab2f;
+  --soft: rgb(246 236 214 / 0.64);
+  --line: rgb(246 236 214 / 0.16);
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--paper);
+  font: 400 1rem/1.4 var(--sans);
+  overscroll-behavior: none;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.stage canvas {
+  display: block;
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1.1rem 1.4rem;
+  pointer-events: none;
+}
+
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+h1 {
+  font: 600 1.45rem/1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.lives {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lives svg {
+  display: block;
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: var(--gold);
+  transition:
+    fill 0.3s,
+    transform 0.3s;
+}
+
+.lives .gone svg {
+  fill: rgb(246 236 214 / 0.18);
+  transform: scale(0.8);
+}
+
+.havoc {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-top: 0.45rem;
+}
+
+.label {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+output {
+  font: 600 1.9rem/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.mult {
+  color: var(--gold);
+  font: 600 1.2rem/1 var(--serif);
+}
+
+.hint {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(10 38 29 / 0.86);
+  font-weight: 500;
+  font-size: 1.05rem;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hint:empty {
+  display: none;
+}
+
+.tools {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(10 38 29 / 0.7);
+  color: var(--soft);
+  font: 500 0.85rem/1.2 var(--sans);
+  cursor: pointer;
+}
+
+button:hover {
+  color: var(--paper);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+#sound[aria-pressed='false'] {
+  text-decoration: line-through;
+}
+
+.pops {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pops span {
+  position: absolute;
+  color: var(--gold);
+  font: 700 1.15rem/1 var(--serif);
+  text-shadow:
+    0 1px 0 var(--deep),
+    0 0 6px var(--deep);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  animation: rise 0.9s ease-out forwards;
+}
+
+.pops .big {
+  font-size: 1.9rem;
+}
+
+.pops .exact {
+  color: var(--paper);
+}
+
+.pops .bad {
+  color: #ff6470;
+  font-size: 1.7rem;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -70%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -260%) scale(1);
+  }
+}
+
+.end {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.6rem 1.8rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgb(15 59 45 / 0.95);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.end h2 {
+  font: 600 2.1rem/1.1 var(--serif);
+}
+
+.end p {
+  margin: 0.6rem 0 1.2rem;
+  color: var(--soft);
+}
+
+.end button {
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  background: var(--gold);
+  color: var(--deep);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.app[data-state='off'] > :not(.hint) {
+  display: none;
+}
+
+.app[data-state='off'] .hint {
+  top: 50%;
+  bottom: auto;
+}
+
+@media (max-width: 40rem) {
+  .hud {
+    padding: 2.7rem 1rem 0;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  .hint {
+    bottom: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pops span {
+    animation-duration: 1.4s;
+  }
+}

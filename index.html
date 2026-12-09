@@ -3,20 +3,39 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Seven lives · A 3D game about a cat that lands on four paws</title>
+    <meta name="description" content="You are a cat in a flat. Jump, knock things down, and turn in the air to land on four paws. You have seven lives." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Seven lives · A 3D game about a cat that lands on four paws" />
+    <meta property="og:description" content="You are a cat in a flat. Jump, knock things down, and turn in the air to land on four paws. You have seven lives." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a261d" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e2ab2f'%3E%3Cellipse cx='12' cy='16.5' rx='6' ry='4.8'/%3E%3Ccircle cx='4.8' cy='10.6' r='2.4'/%3E%3Ccircle cx='9.4' cy='5.8' r='2.5'/%3E%3Ccircle cx='14.6' cy='5.8' r='2.5'/%3E%3Ccircle cx='19.2' cy='10.6' r='2.4'/%3E%3C/svg%3E" />
     <script type="module" src="./src/badge.ts"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="9" name="Feline havoc"></advent-badge>
+    <main id="app" class="app" data-state="loading">
+      <div id="stage" class="stage" role="application" aria-label="The flat. Click a place to make the cat jump."></div>
+      <header class="hud">
+        <h1>Seven lives</h1>
+        <ol id="lives" class="lives" aria-label="Lives: 7 of 7"></ol>
+        <p class="havoc"><span class="label">Havoc</span> <output id="score">0</output> <span id="mult" class="mult"></span></p>
+      </header>
+      <p id="hint" class="hint" role="status">Loading the flat</p>
+      <div class="tools">
+        <button id="sound" type="button" aria-pressed="true">Sound</button>
+        <button id="again" type="button">Start again</button>
+      </div>
+      <div id="pops" class="pops" aria-hidden="true"></div>
+      <section id="end" class="end" hidden>
+        <h2 id="verdict"></h2>
+        <p id="tally"></p>
+        <button id="replay" type="button">Play again</button>
+      </section>
+    </main>
   </body>
 </html>
